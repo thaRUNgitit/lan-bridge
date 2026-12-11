@@ -1,0 +1,435 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #0f172a;
+  color: #f8fafc;
+  line-height: 1.5;
+  padding: 16px;
+}
+
+.container {
+  max-width: 520px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.header {
+  padding: 8px 4px;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 1.1rem;
+}
+
+.subtitle {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.badge {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.badge.connected {
+  background-color: #166534;
+  color: #dcfce7;
+}
+
+.badge.connecting {
+  background-color: #854d0e;
+  color: #fef9c3;
+}
+
+.badge.disconnected {
+  background-color: #991b1b;
+  color: #fee2e2;
+}
+
+.card {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.card.muted {
+  opacity: 0.7;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.hint {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  margin-top: 6px;
+}
+
+.clipboard-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+textarea {
+  width: 100%;
+  background-color: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  resize: vertical;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #38bdf8;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: opacity 0.15s ease;
+}
+
+button:active {
+  opacity: 0.85;
+}
+
+.btn-primary {
+  background-color: #0284c7;
+  color: #ffffff;
+  padding: 12px 16px;
+  font-size: 1rem;
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: #94a3b8;
+  padding: 4px 8px;
+  font-size: 0.85rem;
+}
+
+.btn-ghost:hover {
+  color: #f8fafc;
+}
+
+.clipboard-list {
+  list-style: none;
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.clipboard-item {
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.clipboard-text {
+  word-break: break-word;
+  white-space: pre-wrap;
+  font-size: 0.95rem;
+  color: #e2e8f0;
+}
+
+.clipboard-link {
+  color: #38bdf8;
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+.clipboard-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.clipboard-time {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.btn-copy {
+  background-color: #334155;
+  color: #f8fafc;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+
+.empty-state {
+  color: #64748b;
+  font-size: 0.9rem;
+  text-align: center;
+  margin-top: 14px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.file-input {
+  width: 100%;
+  background-color: #0f172a;
+  color: #cbd5e1;
+  border: 1px dashed #475569;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 0.95rem;
+}
+
+.progress-wrap {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-track {
+  flex: 1;
+  height: 10px;
+  background-color: #0f172a;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid #334155;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background-color: #38bdf8;
+  transition: width 0.1s linear;
+}
+
+.progress-status {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  min-width: 48px;
+  text-align: right;
+}
+
+.file-list {
+  list-style: none;
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.file-item {
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.file-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.file-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  word-break: break-word;
+}
+
+.file-size {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.btn-download {
+  background-color: #0284c7;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.app-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.pin-input {
+  width: 100%;
+  background-color: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 1.5rem;
+  letter-spacing: 0.5rem;
+  text-align: center;
+}
+
+.pin-input:focus {
+  outline: none;
+  border-color: #38bdf8;
+}
+
+.pin-error {
+  color: #fca5a5;
+  font-size: 0.9rem;
+  margin-top: 10px;
+}
+
+.host-info-card {
+  padding: 12px 16px;
+}
+
+.host-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.host-label {
+  display: block;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.host-value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #38bdf8;
+  word-break: break-all;
+}
+
+.host-pin-box {
+  text-align: right;
+}
+
+.host-pin {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #f8fafc;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-stop {
+  background-color: #991b1b;
+  color: #fee2e2;
+  font-size: 0.8rem;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.host-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.host-qr {
+  width: 112px;
+  height: 112px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-ghost.danger {
+  color: #fca5a5;
+}
+
+.btn-ghost.danger:hover {
+  color: #fecaca;
+}
+
+.file-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn-delete {
+  background-color: #7f1d1d;
+  color: #fee2e2;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+}

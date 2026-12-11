@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAN Bridge</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="title-row">
+        <h1>LAN Bridge</h1>
+        <div class="header-actions">
+          <span class="badge connecting" id="status-badge">Locked</span>
+          <button type="button" id="stop-server-btn" class="btn-stop hidden">Stop Server</button>
+        </div>
+      </div>
+      <p class="subtitle">Local Wi-Fi AirDrop &amp; Clipboard Bridge (V1)</p>
+    </header>
+
+    <section class="card" id="pin-gate">
+      <h2>Enter 4-Digit PIN</h2>
+      <p class="hint">Check the terminal where LAN Bridge is running for the PIN.</p>
+      <form id="pin-form" class="pin-form">
+        <input
+          type="password"
+          id="pin-input"
+          class="pin-input"
+          inputmode="numeric"
+          maxlength="4"
+          autocomplete="one-time-code"
+          placeholder="••••"
+          required
+        />
+        <button type="submit" class="btn-primary" id="pin-submit">Unlock</button>
+      </form>
+      <p id="pin-error" class="pin-error hidden"></p>
+    </section>
+
+    <div id="app-content" class="app-content hidden">
+    <section class="card host-info-card">
+      <div class="host-info-row">
+        <div class="host-details">
+          <div>
+            <span class="host-label">Phone URL</span>
+            <div id="host-url" class="host-value">Loading...</div>
+          </div>
+          <div>
+            <span class="host-label">PIN</span>
+            <div id="host-pin" class="host-pin">••••</div>
+          </div>
+        </div>
+        <img id="host-qr" class="host-qr hidden" alt="Scan to connect" />
+      </div>
+    </section>
+    <section class="card">
+      <div class="card-header">
+        <h2>Clipboard &amp; Links</h2>
+        <div class="card-actions">
+          <button type="button" class="btn-ghost" id="clear-btn">Clear</button>
+          <button type="button" class="btn-ghost danger hidden" id="clear-all-btn">Clear All</button>
+        </div>
+      </div>
+
+      <form id="clipboard-form" class="clipboard-form">
+        <textarea
+          id="clipboard-input"
+          rows="3"
+          placeholder="Paste text or a link to share with all devices..."
+        ></textarea>
+        <button type="submit" class="btn-primary" id="send-btn">Send to All Devices</button>
+      </form>
+
+      <ul id="clipboard-list" class="clipboard-list"></ul>
+      <p id="clipboard-empty" class="empty-state">No shared text or links yet.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>File Transfer</h2>
+      </div>
+
+      <form id="upload-form" class="upload-form">
+        <input type="file" id="file-input" class="file-input" multiple />
+        <button type="submit" class="btn-primary" id="upload-btn">Upload File(s)</button>
+      </form>
+
+      <div id="upload-progress-wrap" class="progress-wrap hidden">
+        <div class="progress-track">
+          <div id="upload-progress-bar" class="progress-bar"></div>
+        </div>
+        <span id="upload-status" class="progress-status">0%</span>
+      </div>
+
+      <ul id="file-list" class="file-list"></ul>
+      <p id="file-empty" class="empty-state">No files shared yet.</p>
+    </section>
+    </div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
